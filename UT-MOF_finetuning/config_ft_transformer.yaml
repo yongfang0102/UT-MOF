@@ -1,0 +1,38 @@
+batch_size: 64
+epochs: 50
+warmup_epochs: 6
+eval_every_n_epochs: 1
+fine_tune_from: ./pretraining
+trained_with: CGCNN
+log_every_n_steps: 50
+gpu: cuda:1
+vocab_path: tokenizer/vocab_full.txt
+cuda: true
+num_workers: 10
+pin_memory: True
+prefetch_factor: 10
+persistent_workers: True
+task: regression
+
+optim:
+  optimizer: AdamW
+  init_lr: 0.00005
+  weight_decay: 2e-5
+
+dataloader:
+  valid_ratio: 0.1
+  test_ratio: 0.1
+  use_ratio: 1
+  randomSeed: 42
+
+dataset:
+  data_name: XX
+  dataPath: XX
+
+Transformer:
+  ntoken: 5151
+  d_model: 512
+  nhead: 8
+  d_hid: 2048
+  nlayers: 8
+  dropout: 0

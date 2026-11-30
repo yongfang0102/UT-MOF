@@ -1,0 +1,68 @@
+batch_size: 64
+epochs: 40
+eval_every_n_epochs: 1
+fine_tune_from: None
+log_every_n_steps: 100
+vocab_path: 'tokenizer/vocab_full.txt'
+cuda: True
+
+use_multi_gpu: False
+use_data_parallel: False
+main_gpu: 0
+gpu_list: [0]
+
+optim:
+  optimizer: AdamW
+  init_lr: 0.0001
+  weight_decay: 1e-5
+  amsgrad: True
+  betas: [0.9, 0.999]
+  eps: 1e-8
+
+model_cgcnn:
+  atom_fea_len: 64
+  h_fea_len: 512
+  n_conv: 4
+  n_h: 2
+
+graph_dataset:
+  root_dir: XX
+  max_num_nbr: 12
+  radius: 8
+  dmin: 0
+  step: 0.2
+  random_seed: 42
+
+dataloader:
+  val_ratio: 0.05
+  num_workers: 10
+  pin_memory: True
+  prefetch_factor: 10
+  persistent_workers: True
+
+barlow_loss:
+  embed_size: 512
+  lambd: 0.005
+
+Transformer:
+  ntoken: 5151
+  d_model: 512
+  nhead: 8
+  d_hid: 2048
+  nlayers: 8
+  dropout: 0.15
+
+training:
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  use_amp: True
+  warmup_epochs: 4
+  min_lr: 2e-7
+
+windows_optimization:
+  cudnn_benchmark: True
+  cudnn_deterministic: False
+  allow_tf32: True
+  memory_alloc_conf: 'max_split_size_mb:256'
+
+mask_ratio: 0.1
