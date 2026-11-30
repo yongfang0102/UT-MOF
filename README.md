@@ -4,7 +4,7 @@ Cross-modal pretraining and finetuning for MOF property prediction.
 
 Paper: *Data-driven targeted design to synthesis prediction of MOFs for pre-combustion carbon capture via cross-modal learning*
 
-![Summary Figure](Graphical Abstract.png)
+![Graphical_abstract](Graphical_abstract.png)
 
 ---
 
